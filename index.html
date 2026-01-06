@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Teacher Attendance System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>Teacher</h2>
+  <button onclick="showScreen('dashboard')">Dashboard</button>
+  <button onclick="showScreen('students')">Students</button>
+  <button onclick="showScreen('attendance')">Attendance</button>
+  <button onclick="showScreen('reports')">Reports</button>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="screen">
+  <div class="card">
+    <h3>Create / Select Class</h3>
+    <select id="classSelect" onchange="onClassChange()"></select>
+    <button onclick="addClass()">Add Class</button>
+  </div>
+</div>
+
+<!-- STUDENTS -->
+<div id="students" class="screen hidden">
+  <div class="card">
+    <h3>Add Student</h3>
+    <input id="roll" placeholder="Roll Number">
+    <input id="name" placeholder="Student Name">
+    <button onclick="addStudent()">Add Student</button>
+  </div>
+
+  <div class="card">
+    <h3>Student List</h3>
+    <table>
+      <thead>
+        <tr><th>Roll</th><th>Name</th></tr>
+      </thead>
+      <tbody id="studentList"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ATTENDANCE -->
+<div id="attendance" class="screen hidden">
+  <div class="card">
+    <h3>Attendance – <span id="today"></span></h3>
+    <table>
+      <thead>
+        <tr><th>Roll</th><th>Name</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody id="attendanceList"></tbody>
+    </table>
+    <button onclick="saveAttendance()">Save Attendance</button>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="reports" class="screen hidden">
+  <div class="card">
+    <h3>Download Attendance PDF</h3>
+    <button onclick="downloadPDF()">Download PDF</button>
+  </div>
+</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
